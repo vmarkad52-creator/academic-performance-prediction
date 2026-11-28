@@ -21,9 +21,9 @@ A Flask web application for managing student records and estimating final academ
 6. Visit http://127.0.0.1:5000
 
 ## Default administrator
-- Username: `admin`
-- Password: `Admin@123`
-
+- Username: [Do not publish]
+- Password: [Do not publish]
+  
 Change this password immediately in **Settings**. You can set a different initial password with the `ADMIN_PASSWORD` environment variable before the first launch. Set a strong `SECRET_KEY` environment variable before deployment.
 
 ## Model and dataset
