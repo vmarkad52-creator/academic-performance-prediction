@@ -17,6 +17,15 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE = os.path.join(BASE_DIR, "instance", "academic_performance.db")
 DATASET = os.path.join(BASE_DIR, "data", "student_performance.csv")
 app = Flask(__name__)
+@app.after_request
+def add_google_verification(response):
+    if response.content_type.startswith("text/html"):
+        html = response.get_data(as_text=True)
+        tag = '<meta name="google-site-verification" content="9dFYEmpKsAe5hdkci8sY85feoFdSJ-8RasaVlf8La5U" />'
+        if "</head>" in html and tag not in html:
+            html = html.replace("</head>", tag + "</head>", 1)
+            response.set_data(html)
+    return response
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "change-this-secret-key-before-deployment")
 FEATURES = ["attendance", "study_hours", "previous_marks", "assignment_score", "internal_marks"]
 model_reg = None
